@@ -1,0 +1,16 @@
+package com.example.demo.controller;
+
+import org.springframework.context.annotation.Profile;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class MemberController {
+    @GetMapping("/profile")
+    public Profile profile(){
+        return new Profile("홍길동", 20);
+    }
+    record Profile(String name, int age){
+
+    }
+}
